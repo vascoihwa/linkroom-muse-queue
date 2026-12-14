@@ -35,7 +35,9 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def _opener():
     https_proxy = os.environ.get("HTTPS_PROXY", "")
-    tunnel = https_proxy.rsplit(":", 1)[0] + ":3130" if ":" in https_proxy else https_proxy
+    if ":" not in https_proxy:
+        return urllib.request.build_opener(NoRedirect())
+    tunnel = https_proxy.rsplit(":", 1)[0] + ":3130"
     return urllib.request.build_opener(
         NoRedirect(),
         urllib.request.ProxyHandler({"http": tunnel, "https": tunnel}),
@@ -79,6 +81,11 @@ def main(argv):
                 return 2
             with open(argv[2], "r", encoding="utf-8") as f:
                 body = json.load(f)
+            results = body.get("results") if isinstance(body, dict) else None
+            if not isinstance(results, list) or not results:
+                raise ValueError("results must be a non-empty list")
+            if len(results) > 40:
+                raise ValueError(f"results has {len(results)} jobs, limit 40; leave the rest for a later round")
             status, payload = _request("POST", RESULTS_PATH, body)
         else:
             print(f"unknown command: {cmd}", file=sys.stderr)

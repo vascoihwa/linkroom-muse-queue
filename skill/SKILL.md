@@ -37,7 +37,7 @@ This is separate from the Linkroom feed translation skill (`linkroom-muse-transl
 3. Write one results file for the round and post it.
 
    ```json
-   {"protocol":"muse-queue-v1","round_id":"<from the queue response>","model":"<your model name>",
+   {"protocol":"muse-queue-v1","round_id":"<from the queue response>","model":"muse-spark-1.3",
     "results":[{"job_id":"…","result":{…}}]}
    ```
 
@@ -45,7 +45,7 @@ This is separate from the Linkroom feed translation skill (`linkroom-muse-transl
    python3 linkroom_muse_queue.py results /tmp/muse_queue_<round>.json
    ```
 
-   - Include every job you received. If you cannot do one, leave it out; the server hands it out again later.
+   - Include every job you received, up to 40 jobs and a 256 KiB file. Leave any excess or any job you cannot do out; the server hands it out again later. If no job is left to send, do not post an empty results file.
    - If the post times out or fails with a network error, send the same file once more. The server accepts each job only once, so a repeat is safe (`already_done`).
 
 4. Read the response.
