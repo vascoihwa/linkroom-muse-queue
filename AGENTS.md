@@ -1,5 +1,7 @@
 # AGENTS.md
 
+> **2026-12-16 옮김 — 이 저장소는 더 고치지 않아요.** 내용은 커밋 기록째 [`vascoihwa/muse-lab`](https://github.com/vascoihwa/muse-lab)의 `linkroom/queue/` 폴더로 옮겼어요(비공개). 새 수정은 거기에 올려요. 설치된 스킬 폴더 이름(`linkroom-muse-queue`)과 커넥터 이름(`custom.linkroom-muse-queue`)은 그대로예요. Muse가 옮겨 간 것을 확인하면 이 저장소는 보관(읽기 전용)으로 바꿔요.
+
 이 구성의 이름은 Muse 범용 작업 큐이고, 쓰인 방식은 에이전트 릴레이(vascoihwa/toolkit의 patterns/agent-relay.md)예요.
 
 이 저장소를 읽는 AI가 Linkroom Muse 작업 큐를 스스로 다시 세울 수 있게 적은 안내예요. 공통 규칙은 [vascoihwa/toolkit](https://github.com/vascoihwa/toolkit)의 `AGENTS.md`를 따르세요.

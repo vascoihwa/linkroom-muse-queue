@@ -1,5 +1,7 @@
 # Linkroom Muse 작업 큐
 
+> **2026-12-16 옮김 — 이 저장소는 더 고치지 않아요.** 내용은 커밋 기록째 [`vascoihwa/muse-lab`](https://github.com/vascoihwa/muse-lab)의 `linkroom/queue/` 폴더로 옮겼어요(비공개). 새 수정은 거기에 올려요. 설치된 스킬 폴더 이름(`linkroom-muse-queue`)과 커넥터 이름(`custom.linkroom-muse-queue`)은 그대로예요. Muse가 옮겨 간 것을 확인하면 이 저장소는 보관(읽기 전용)으로 바꿔요.
+
 이 구성의 이름은 Muse 범용 작업 큐이고, 쓰인 방식은 에이전트 릴레이([vascoihwa/toolkit](https://github.com/vascoihwa/toolkit)의 `patterns/agent-relay.md`)예요.
 
 Linkroom 서버가 Muse에게 여러 종류의 일을 맡기고(지금은 시험용 `selftest`만, 실제 일 종류는 나중에 붙음), Muse가 정해진 간격마다 와서 일을 가져가 결과를 돌려주는 작업이에요. 일 종류마다의 규칙은 서버가 큐 응답(`instructions`)으로 주고, 이 저장소에는 일하는 순서와 거절 대응만 적어 두었어요.
