@@ -27,6 +27,8 @@ python3 linkroom_muse_queue.py queue
 
 - 처음 부를 때 승인 카드가 뜰 수 있어요. 직접 승인해 주세요. 처음 결과를 보낼 때도 한 번 뜰 수 있어요. 2026-12-14 설치 때는 보안 연결 뒤 한 번도 뜨지 않았어요(새 채팅·앱 재시작·간격 변경 포함).
 - 응답에는 `protocol`(`muse-queue-v1`), `round_id`, `common_rules`, `jobs`가 들어 있어요. `jobs`가 비어 있으면 할 일이 없는 거예요.
+- `queue` 명령은 `X-Linkroom-Wait: 25` 헤더를 붙여요(롱 폴링, 서버 0.79.0부터). 주소는 그대로고 쿼리 문자열은 없어요.
+- 상태만 볼 때는 `python3 linkroom_muse_queue.py peek`를 써요. `X-Linkroom-Peek: 1` 헤더로 일을 가져가지 않고 대기·진행 숫자만 돌려주며, 요청 기록도 남기지 않아요.
 
 ## 결과 보내기
 

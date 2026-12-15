@@ -5,7 +5,7 @@ description: Do Linkroom jobs of any kind from the mini-PC Muse job queue. Fetch
 
 # Linkroom Muse job queue
 
-Use this skill for the Linkroom general job queue. The server hands out jobs of different kinds (for now only the test kind `selftest`; real kinds are added later on the server, with no change to this skill). Each job carries its own `instructions` and `result_format`. This skill only fixes the order of work. **The rules for each kind are not in this skill**; they come from the server in every queue response.
+Use this skill for the Linkroom general job queue. The server hands out jobs of different kinds (kinds so far: `selftest`, `ask`; new kinds are added on the server, with no change to this skill). Each job carries its own `instructions` and `result_format`. This skill only fixes the order of work. **The rules for each kind are not in this skill**; they come from the server in every queue response.
 
 This is separate from the Linkroom feed translation skill (`linkroom-muse-translation`). Do not mix the two: different connector, different endpoints, different schedule.
 
@@ -13,7 +13,7 @@ This is separate from the Linkroom feed translation skill (`linkroom-muse-transl
 
 - The token is not in this skill, in any file, or in chat. The user enters it once in the secure connector `custom.linkroom-muse-queue` (see `docs/connector.md`).
 - The host is only reachable inside the user's Tailscale network. Funnel stays off.
-- Helper: `linkroom_muse_queue.py` next to this file. It only ever calls two URLs: `GET /api/muse/queue` and `POST /api/muse/results`. Do not call any other URL for this work.
+- Helper: `linkroom_muse_queue.py` next to this file. It only ever calls two URLs: `GET /api/muse/queue` and `POST /api/muse/results` (no query strings). Do not call any other URL for this work. The `queue` command sends header `X-Linkroom-Wait: 25` (long polling: an empty queue waits up to 25 seconds and returns a job that arrives in that window). The `peek` command sends `X-Linkroom-Peek: 1` and only reads waiting/leased counts; it takes no jobs and leaves no request record, so use it for status screens.
 
 ## Order of work (one round)
 

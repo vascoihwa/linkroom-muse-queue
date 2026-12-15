@@ -44,7 +44,7 @@ def _opener():
     )
 
 
-def _request(method, path, body=None):
+def _request(method, path, body=None, extra_headers=None):
     data = None
     if body is not None:
         data = json.dumps(body, ensure_ascii=False).encode("utf-8")
@@ -53,6 +53,8 @@ def _request(method, path, body=None):
     req = urllib.request.Request(BASE + path, data=data, method=method)
     if body is not None:
         req.add_header("Content-Type", "application/json")
+    for name, value in (extra_headers or {}).items():
+        req.add_header(name, value)
     add_surrogate_to_request(req, CONNECTOR, allowed_hosts=HOSTS)
     try:
         with _opener().open(req, timeout=60) as resp:
@@ -69,12 +71,17 @@ def _request(method, path, body=None):
 
 def main(argv):
     if len(argv) < 2:
-        print("usage: linkroom_muse_queue.py queue | results <json-file>", file=sys.stderr)
+        print("usage: linkroom_muse_queue.py queue | peek | results <json-file>", file=sys.stderr)
         return 2
     cmd = argv[1]
     try:
         if cmd == "queue":
-            status, payload = _request("GET", QUEUE_PATH)
+            # Long polling: when the queue is empty the server waits up to
+            # 25 seconds and returns a job that arrives in that window.
+            status, payload = _request("GET", QUEUE_PATH, extra_headers={"X-Linkroom-Wait": "25"})
+        elif cmd == "peek":
+            # Status only: does not take jobs and leaves no request record.
+            status, payload = _request("GET", QUEUE_PATH, extra_headers={"X-Linkroom-Peek": "1"})
         elif cmd == "results":
             if len(argv) < 3:
                 print("results needs a JSON body file", file=sys.stderr)
